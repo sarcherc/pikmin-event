@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("year") === "2026") return;
+      if (new Date() >= new Date(2027, 0, 1, 0, 0, 0, 0)) {
+        window.location.replace("2027.html");
+      }
+    })();
+  </script>
   <title>皮友的活動皮克敏圖鑑 - 紀錄與分享｜2026活動皮克敏圖鑑</title>
   <meta name="description" content="皮友的活動皮克敏圖鑑 - 紀錄與分享！收錄 2026 年 1 至 12 月活動與五週年特別飾品皮克敏，支援逐隻顏色打勾、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。" />
   <meta name="keywords" content="Pikmin Bloom, 皮克敏, 活動皮克敏, 飾品皮克敏, 2026皮克敏圖鑑, 皮友圖鑑, Decor Pikmin, 進度紀錄, s.archer.c" />

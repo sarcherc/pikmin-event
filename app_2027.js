@@ -253,10 +253,159 @@ function openDetailModal(item) {
   modalThumb.innerHTML = renderSeriesThumb(item, { tryFolderFallback: true, imgClass: "w-full h-full object-contain" });
   attachImageFallbacks(modalThumb);
 
+  resetScreenshotScan();
   renderModalColors();
   const modal = document.getElementById("detailModal");
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+}
+
+let uploadedScreenshotImg = null;
+let detectedColorKeys = [];
+
+function resetScreenshotScan() {
+  uploadedScreenshotImg = null;
+  detectedColorKeys = [];
+  const panel = document.getElementById("screenshotScanPanel");
+  const input = document.getElementById("screenshotFileInput");
+  if (panel) panel.classList.add("hidden");
+  if (input) input.value = "";
+}
+
+function detectInitialGridRange(img) {
+  const aspect = img.height / img.width;
+  if (aspect < 1.05) return { topPct: 28, heightPct: 64 };
+  const tmp = document.createElement("canvas");
+  const w = 200;
+  const h = Math.max(1, Math.round(img.height * (w / img.width)));
+  tmp.width = w;
+  tmp.height = h;
+  const ctx = tmp.getContext("2d");
+  ctx.drawImage(img, 0, 0, w, h);
+  const data = ctx.getImageData(0, 0, w, h).data;
+
+  const yStart = Math.floor(h * 0.16);
+  const yEnd = Math.floor(h * 0.84);
+  const rowActive = [];
+  for (let y = yStart; y < yEnd; y++) {
+    let darkOrColor = 0;
+    for (let x = Math.floor(w * 0.08); x < Math.floor(w * 0.92); x += 2) {
+      const idx = (y * w + x) * 4;
+      const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+      if (r < 212 || g < 212 || b < 212) darkOrColor++;
+    }
+    rowActive.push({ y, active: darkOrColor > 6 });
+  }
+
+  let bestStart = -1, bestEnd = -1, curStart = -1;
+  for (let i = 0; i < rowActive.length; i++) {
+    if (rowActive[i].active) {
+      if (curStart === -1) curStart = rowActive[i].y;
+    } else if (curStart !== -1) {
+      const prevEnd = rowActive[i - 1].y;
+      if (prevEnd - curStart > bestEnd - bestStart) {
+        bestStart = curStart;
+        bestEnd = prevEnd;
+      }
+      curStart = -1;
+    }
+  }
+  if (curStart !== -1 && rowActive[rowActive.length - 1].y - curStart > bestEnd - bestStart) {
+    bestStart = curStart;
+    bestEnd = rowActive[rowActive.length - 1].y;
+  }
+
+  if (bestEnd - bestStart > h * 0.15 && bestEnd - bestStart < h * 0.65) {
+    return {
+      topPct: Math.max(0, Math.min(75, Math.round((bestStart / h) * 100))),
+      heightPct: Math.max(18, Math.min(90, Math.round(((bestEnd - bestStart) / h) * 100)))
+    };
+  }
+  return { topPct: 28, heightPct: 36 };
+}
+
+function analyzeScreenshot() {
+  if (!uploadedScreenshotImg || !activeModalItem) return;
+  const variants = getVariants(activeModalItem);
+  if (variants.length > 8) return;
+
+  const topPct = Number(document.getElementById("scanTopRange").value);
+  const heightPct = Number(document.getElementById("scanHeightRange").value);
+  document.getElementById("scanTopVal").textContent = topPct;
+  document.getElementById("scanHeightVal").textContent = heightPct;
+
+  const canvas = document.getElementById("screenshotPreviewCanvas");
+  const targetW = 420;
+  const targetH = Math.max(1, Math.round(uploadedScreenshotImg.height * (targetW / uploadedScreenshotImg.width)));
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(uploadedScreenshotImg, 0, 0, targetW, targetH);
+
+  const gridX = Math.round(targetW * 0.05);
+  const gridW = Math.round(targetW * 0.90);
+  const gridY = Math.round(targetH * (topPct / 100));
+  const gridH = Math.round(targetH * (heightPct / 100));
+  const cellW = gridW / 4;
+  const cellH = gridH / 2;
+
+  const fullData = ctx.getImageData(0, 0, targetW, targetH).data;
+  detectedColorKeys = [];
+
+  variants.forEach((v, idx) => {
+    let row, cx;
+    if (variants.length === 7) {
+      if (idx < 3) {
+        row = 0;
+        cx = gridX + (0.5 + idx) * cellW;
+      } else {
+        row = 1;
+        cx = gridX + (idx - 3) * cellW;
+      }
+    } else {
+      row = Math.floor(idx / 4);
+      cx = gridX + (idx % 4) * cellW;
+    }
+    const cy = gridY + row * cellH;
+
+    const sx0 = Math.max(0, Math.floor(cx + cellW * 0.20));
+    const sx1 = Math.min(targetW, Math.ceil(cx + cellW * 0.80));
+    const sy0 = Math.max(0, Math.floor(cy + cellH * 0.12));
+    const sy1 = Math.min(targetH, Math.ceil(cy + cellH * 0.78));
+
+    let vivid = 0;
+    let total = 0;
+    for (let y = sy0; y < sy1; y++) {
+      for (let x = sx0; x < sx1; x++) {
+        const p = (y * targetW + x) * 4;
+        const r = fullData[p], g = fullData[p + 1], b = fullData[p + 2];
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const sat = max - min;
+        total++;
+        if (sat >= 28 && max >= 55 && (sat / max) >= 0.19) vivid++;
+      }
+    }
+
+    const ratio = total > 0 ? vivid / total : 0;
+    const threshold = (v.key === "white" || v.key === "rock") ? 0.025 : 0.055;
+    const isCollected = ratio >= threshold;
+    if (isCollected) detectedColorKeys.push(v.key);
+
+    ctx.save();
+    ctx.lineWidth = isCollected ? 3 : 1.5;
+    ctx.strokeStyle = isCollected ? "#16a34a" : "#94a3b8";
+    if (!isCollected) ctx.setLineDash([4, 3]);
+    ctx.strokeRect(cx + 2, cy + 2, cellW - 4, cellH - 4);
+    if (isCollected) {
+      ctx.fillStyle = "#16a34a";
+      ctx.fillRect(cx + cellW - 20, cy + 2, 18, 16);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 11px sans-serif";
+      ctx.fillText("✓", cx + cellW - 15, cy + 14);
+    }
+    ctx.restore();
+  });
 }
 
 function renderModalColors() {
@@ -321,6 +470,7 @@ function toggleAllInModal(selectAll) {
 }
 
 function closeDetailModal() {
+  resetScreenshotScan();
   const modal = document.getElementById("detailModal");
   modal.classList.add("hidden");
   modal.classList.remove("flex");
@@ -618,6 +768,45 @@ document.getElementById("selectAllModalBtn").addEventListener("click", () => tog
 document.getElementById("clearModalBtn").addEventListener("click", () => toggleAllInModal(false));
 document.getElementById("closeResetModalBtn").addEventListener("click", closeResetModal);
 document.getElementById("confirmResetBtn").addEventListener("click", confirmReset);
+
+document.getElementById("uploadScreenshotBtn").addEventListener("click", () => {
+  document.getElementById("screenshotFileInput").click();
+});
+document.getElementById("closeScreenshotScanBtn").addEventListener("click", resetScreenshotScan);
+document.getElementById("scanTopRange").addEventListener("input", analyzeScreenshot);
+document.getElementById("scanHeightRange").addEventListener("input", analyzeScreenshot);
+document.getElementById("screenshotFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file || !activeModalItem) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      uploadedScreenshotImg = img;
+      const range = detectInitialGridRange(img);
+      document.getElementById("scanTopRange").value = range.topPct;
+      document.getElementById("scanHeightRange").value = range.heightPct;
+      document.getElementById("screenshotScanPanel").classList.remove("hidden");
+      analyzeScreenshot();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+document.getElementById("applyScreenshotScanBtn").addEventListener("click", () => {
+  if (!activeModalItem || !isMonthUnlocked(activeModalItem.month)) return;
+  const appliedCount = detectedColorKeys.length;
+  if (activeModalItem.sharedId) {
+    progress2026[activeModalItem.sharedId] = [...detectedColorKeys];
+  } else {
+    progress[activeModalItem.id] = [...detectedColorKeys];
+  }
+  saveProgress();
+  renderModalColors();
+  renderCards();
+  resetScreenshotScan();
+  showToast(`已自動勾選 ${appliedCount} / ${activeModalItem.count} 隻 📷`);
+});
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });

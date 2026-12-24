@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>皮友的活動皮克敏圖鑑 - 紀錄與分享｜2027活動皮克敏圖鑑</title>
-  <meta name="description" content="皮友的活動皮克敏圖鑑 - 紀錄與分享！收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色打勾、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。" />
+  <meta name="description" content="皮友的活動皮克敏圖鑑 - 紀錄與分享！收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色✅、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。" />
   <meta name="keywords" content="Pikmin Bloom, 皮克敏, 活動皮克敏, 飾品皮克敏, 2027皮克敏圖鑑, 皮友圖鑑, Decor Pikmin, 進度紀錄, s.archer.c" />
   <meta name="author" content="s.archer.c" />
   <meta name="robots" content="index, follow" />
@@ -18,14 +18,14 @@
   <meta property="og:locale" content="zh_Hant" />
   <meta property="og:site_name" content="2027活動皮克敏圖鑑" />
   <meta property="og:title" content="皮友的活動皮克敏圖鑑 - 紀錄與分享｜2027" />
-  <meta property="og:description" content="收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色打勾、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。" />
+  <meta property="og:description" content="收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色✅、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。" />
   <meta property="og:url" content="https://sarcherc.github.io/pikmin-event/2027.html" />
   <meta property="og:image" content="https://sarcherc.github.io/pikmin-event/pik.icon/Archer.pik.png" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="皮友的活動皮克敏圖鑑 - 紀錄與分享｜2027" />
-  <meta name="twitter:description" content="收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色打勾、進度自動儲存與進度圖匯出。" />
+  <meta name="twitter:description" content="收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色✅、進度自動儲存與進度圖匯出。" />
   <meta name="twitter:image" content="https://sarcherc.github.io/pikmin-event/pik.icon/Archer.pik.png" />
 
   <!-- Structured Data -->
@@ -36,7 +36,7 @@
       "name": "皮友的活動皮克敏圖鑑 - 紀錄與分享｜2027",
       "alternateName": "2027活動皮克敏圖鑑",
       "url": "https://sarcherc.github.io/pikmin-event/2027.html",
-      "description": "收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色打勾、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。",
+      "description": "收錄 2027 年 1 至 12 月活動飾品皮克敏，支援逐隻顏色✅、進度自動儲存、文字摘要複製及 Instagram Story 進度圖匯出。",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Web",
       "inLanguage": "zh-Hant",
@@ -103,7 +103,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
           <p class="text-xs md:text-sm text-slate-500">皮友專屬的2027年末總結表格</p>
-          <p class="text-xs md:text-sm text-slate-500 mt-0.5">點擊卡片可「逐隻顏色✔」，進度自動儲存於瀏覽器（各月份於當月 1 日 00:00 解鎖）</p>
+          <p class="text-xs md:text-sm text-slate-500 mt-0.5">點擊卡片可upload遊戲圖鑑或逐隻✔，進度自動儲存於瀏覽器（各月份於當月 1 日 00:00 解鎖）</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -243,9 +243,36 @@
       </div>
 
       <div class="p-5">
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between mb-3 gap-2">
           <span class="text-sm font-bold text-slate-700">勾選已獲得的顏色</span>
-          <span id="modalCountText" class="text-sm font-black text-emerald-600">0 / 8</span>
+          <div class="flex items-center gap-2">
+            <button id="uploadScreenshotBtn" type="button" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">
+              📷 截圖自動✅
+            </button>
+            <input id="screenshotFileInput" type="file" accept="image/*" class="hidden" />
+            <span id="modalCountText" class="text-sm font-black text-emerald-600">0 / 8</span>
+          </div>
+        </div>
+
+        <div id="screenshotScanPanel" class="hidden mb-3 p-3 rounded-2xl bg-slate-50 border border-sky-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-sky-900">截圖辨識預覽（綠框 = 已獲得）</span>
+            <button id="closeScreenshotScanBtn" type="button" class="text-xs font-bold text-slate-400 hover:text-slate-700">關閉</button>
+          </div>
+          <canvas id="screenshotPreviewCanvas" class="w-full rounded-xl border border-slate-200 max-h-48 object-contain bg-white mb-2"></canvas>
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 mb-2.5">
+            <label class="flex flex-col gap-0.5">
+              <span>上下位置 (<span id="scanTopVal">28</span>%)</span>
+              <input id="scanTopRange" type="range" min="0" max="75" value="28" class="accent-sky-600" />
+            </label>
+            <label class="flex flex-col gap-0.5">
+              <span>框選高度 (<span id="scanHeightVal">36</span>%)</span>
+              <input id="scanHeightRange" type="range" min="15" max="95" value="36" class="accent-sky-600" />
+            </label>
+          </div>
+          <button id="applyScreenshotScanBtn" type="button" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shadow-sm">
+            ✅ 套用辨識結果
+          </button>
         </div>
 
         <div id="modalColorsGrid" class="grid grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1"></div>

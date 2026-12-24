@@ -228,7 +228,14 @@ function renderCards() {
   });
 }
 
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
+
 function openDetailModal(item) {
+  trackEvent("open_series_modal", { series_id: item.id, year: 2026 });
   activeModalItem = item;
   document.getElementById("modalMonthBadge").textContent = item.month === "anniv" ? "🎉 週年活動" : `${item.month}月`;
   const typeBadge = document.getElementById("modalTypeBadge");
@@ -499,6 +506,7 @@ function showToast(msg) {
 }
 
 function copySummary() {
+  trackEvent("copy_summary", { year: 2026 });
   let completedSeries = 0;
   let totalCollected = 0;
   DECOR_DATA.forEach(item => {
@@ -541,6 +549,7 @@ function waitForImages(container) {
 }
 
 function exportShareCard() {
+  trackEvent("export_share_card", { year: 2026 });
   let completedSeries = 0;
   let totalCollected = 0;
   DECOR_DATA.forEach(item => {
@@ -725,6 +734,7 @@ function renderFullListSeriesRow(item) {
 }
 
 function exportFullList() {
+  trackEvent("export_new_series", { year: 2026 });
   const newSeries = DECOR_DATA.filter(i => i.type === "new");
   const newTotalPikmin = newSeries.reduce((sum, i) => sum + i.count, 0);
   const newCollected = newSeries.reduce((sum, i) => sum + Math.min(getCheckedList(i.id).length, i.count), 0);
@@ -809,6 +819,7 @@ document.getElementById("closeResetModalBtn").addEventListener("click", closeRes
 document.getElementById("confirmResetBtn").addEventListener("click", confirmReset);
 
 document.getElementById("uploadScreenshotBtn").addEventListener("click", () => {
+  trackEvent("upload_screenshot", { series_id: activeModalItem ? activeModalItem.id : "", year: 2026 });
   document.getElementById("screenshotFileInput").click();
 });
 document.getElementById("closeScreenshotScanBtn").addEventListener("click", resetScreenshotScan);
@@ -835,6 +846,7 @@ document.getElementById("screenshotFileInput").addEventListener("change", (e) =>
 document.getElementById("applyScreenshotScanBtn").addEventListener("click", () => {
   if (!activeModalItem) return;
   const appliedCount = detectedColorKeys.length;
+  trackEvent("apply_screenshot_scan", { series_id: activeModalItem.id, detected_count: appliedCount, year: 2026 });
   progress[activeModalItem.id] = [...detectedColorKeys];
   saveProgress();
   renderModalColors();
@@ -866,6 +878,12 @@ if ("IntersectionObserver" in window && footerEl) {
 window.addEventListener("scroll", updateBackToTopVisibility);
 
 // Init
+document.querySelectorAll('a[href*="threads.com"]').forEach(link => {
+  link.addEventListener("click", () => trackEvent("click_threads", { page: "2026" }));
+});
+document.querySelectorAll('a[href*="2027.html"]').forEach(link => {
+  link.addEventListener("click", () => trackEvent("switch_year", { target: "2027" }));
+});
 const pageBgSrc = getPikIcon("BackgroundOnce8.png");
 document.querySelectorAll(".page-bg-tile").forEach(img => {
   img.src = pageBgSrc;

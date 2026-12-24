@@ -228,11 +228,18 @@ function renderCards() {
   });
 }
 
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
+
 function openDetailModal(item) {
   if (!isMonthUnlocked(item.month)) {
     showToast(`此系列將於 2027/${item.month}/1 00:00 解鎖 🔒`);
     return;
   }
+  trackEvent("open_series_modal", { series_id: item.id, year: 2027 });
   activeModalItem = item;
   document.getElementById("modalMonthBadge").textContent = `${item.month}月`;
   const typeBadge = document.getElementById("modalTypeBadge");
@@ -507,6 +514,7 @@ function showToast(msg) {
 }
 
 function copySummary() {
+  trackEvent("copy_summary", { year: 2027 });
   let completedSeries = 0;
   let totalCollected = 0;
   DECOR_DATA_2027.forEach(item => {
@@ -770,6 +778,7 @@ document.getElementById("closeResetModalBtn").addEventListener("click", closeRes
 document.getElementById("confirmResetBtn").addEventListener("click", confirmReset);
 
 document.getElementById("uploadScreenshotBtn").addEventListener("click", () => {
+  trackEvent("upload_screenshot", { series_id: activeModalItem ? activeModalItem.id : "", year: 2027 });
   document.getElementById("screenshotFileInput").click();
 });
 document.getElementById("closeScreenshotScanBtn").addEventListener("click", resetScreenshotScan);
@@ -796,6 +805,7 @@ document.getElementById("screenshotFileInput").addEventListener("change", (e) =>
 document.getElementById("applyScreenshotScanBtn").addEventListener("click", () => {
   if (!activeModalItem || !isMonthUnlocked(activeModalItem.month)) return;
   const appliedCount = detectedColorKeys.length;
+  trackEvent("apply_screenshot_scan", { series_id: activeModalItem.id, detected_count: appliedCount, year: 2027 });
   if (activeModalItem.sharedId) {
     progress2026[activeModalItem.sharedId] = [...detectedColorKeys];
   } else {
@@ -854,6 +864,7 @@ function exportMonthCard(month, labelType) {
     showToast(labelType === "prev" ? "目前尚無上月（2027年）紀錄 📅" : "2027年1月尚未解鎖，將於 2027/1/1 00:00 開放匯出 🔒");
     return;
   }
+  trackEvent("export_month_card", { year: 2027, month, label_type: labelType });
 
   const items = DECOR_DATA_2027.filter(i => i.month === month);
   const total = items.reduce((sum, i) => sum + i.count, 0);
@@ -945,6 +956,12 @@ function exportMonthCard(month, labelType) {
 }
 
 // Init
+document.querySelectorAll('a[href*="threads.com"]').forEach(link => {
+  link.addEventListener("click", () => trackEvent("click_threads", { page: "2027" }));
+});
+document.querySelectorAll('a[href*="year=2026"]').forEach(link => {
+  link.addEventListener("click", () => trackEvent("switch_year", { target: "2026" }));
+});
 const pageBgSrc = getPikIcon("BackgroundOnce8.png");
 document.querySelectorAll(".page-bg-tile").forEach(img => {
   img.src = pageBgSrc;

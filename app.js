@@ -13,7 +13,7 @@ const DECOR_DATA = [
   { id: "2026-04-rerun-2", month: 4, type: "rerun", count: 7, has_ice: false, emoji: "🥚", image: "2026_04_easter_egg.png", name_zh: "復活節彩蛋飾品皮克敏", name_en: "Easter Egg Decor Pikmin" },
   { id: "2026-05-new", month: 5, type: "new", count: 8, has_ice: true, emoji: "💾", image: "2026_05_game_pak.png", name_zh: "遊戲卡帶飾品皮克敏", name_en: "Game Pak Decor Pikmin" },
   { id: "2026-05-rerun-1", month: 5, type: "rerun", count: 7, has_ice: false, emoji: "🕹️", image: "2026_05_nintendo_consoles_80_95.png", name_zh: "1980-95年代Nintendo遊戲機飾品皮克敏", name_en: "Nintendo Consoles '80-'95 Decor Pikmin" },
-  { id: "2026-05-rerun-2", month: 5, type: "rerun", count: 14, has_ice: false, emoji: "♣️", image: "2026_05_playing_card_clubs_joker.png", name_zh: "遊戲卡牌（梅花和鬼牌）飾品皮克敏", name_en: "Playing Card (Clubs and Joker) Decor Pikmin", note: "此系列有27張卡牌, 2026年5月復刻其中14款" },
+  { id: "2026-05-rerun-2", month: 5, type: "rerun", count: 14, has_ice: false, emoji: "♣️", image: "2026_05_playing_card_clubs_joker.png", name_zh: "遊戲卡牌（梅花和鬼牌）飾品皮克敏", name_en: "Playing Card (Clubs and Joker) Decor Pikmin", note: "此系列有27張卡牌，2026年5月復刻其中14款" },
   { id: "2026-06-new", month: 6, type: "new", count: 8, has_ice: true, emoji: "💐", image: "2026_06_flower_crown.png", name_zh: "花冠飾品皮克敏", name_en: "Flower Crown Decor Pikmin" },
   { id: "2026-06-rerun-1", month: 6, type: "rerun", count: 7, has_ice: false, emoji: "🏄", image: "2026_06_surfboard_keychain.png", name_zh: "衝浪板鑰匙圈飾品皮克敏", name_en: "Surfboard Keychain Decor Pikmin" },
   { id: "2026-06-rerun-2", month: 6, type: "rerun", count: 7, has_ice: false, emoji: "🧩", image: "2026_06_puzzle_2023_summer.png", name_zh: "拼圖：2023夏日回憶飾品皮克敏", name_en: "Puzzle: 2023 Summer Memories Decor Pikmin" },
@@ -39,17 +39,27 @@ const DECOR_DATA = [
 ];
 
 const BASE_COLORS = [
-  { key: "red", label: "紅色", dot: "bg-red-500", ring: "ring-red-400", icon: "pik.icon/Red.png" },
-  { key: "yellow", label: "黃色", dot: "bg-yellow-400", ring: "ring-yellow-400", icon: "pik.icon/Yellow.pik.png" },
-  { key: "blue", label: "藍色", dot: "bg-blue-500", ring: "ring-blue-400", icon: "pik.icon/Blue.pik.png" },
-  { key: "purple", label: "紫色", dot: "bg-purple-600", ring: "ring-purple-400", icon: "pik.icon/Purple.pik.png" },
-  { key: "white", label: "白色", dot: "bg-slate-100 border border-slate-300", ring: "ring-slate-300", icon: "pik.icon/White.pik.png" },
-  { key: "winged", label: "羽翅", dot: "bg-pink-400", ring: "ring-pink-400", icon: "pik.icon/Winged.pik.png" },
-  { key: "rock", label: "岩石", dot: "bg-stone-600", ring: "ring-stone-400", icon: "pik.icon/Rock.pik.png" }
+  { key: "red", label: "紅色", icon: "pik.icon/Red.png" },
+  { key: "yellow", label: "黃色", icon: "pik.icon/Yellow.pik.png" },
+  { key: "blue", label: "藍色", icon: "pik.icon/Blue.pik.png" },
+  { key: "purple", label: "紫色", icon: "pik.icon/Purple.pik.png" },
+  { key: "white", label: "白色", icon: "pik.icon/White.pik.png" },
+  { key: "winged", label: "羽翅", icon: "pik.icon/Winged.pik.png" },
+  { key: "rock", label: "岩石", icon: "pik.icon/Rock.pik.png" }
 ];
-const ICE_COLOR = { key: "ice", label: "冰凍", dot: "bg-cyan-400", ring: "ring-cyan-400", icon: "pik.icon/Ice.pik.png" };
+const ICE_COLOR = { key: "ice", label: "冰凍", icon: "pik.icon/Ice.pik.png" };
 
 const CLUB_CARD_RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+
+// Clean unified rounded SVG icons
+const ICONS = {
+  check: `<svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>`,
+  checkXs: `<svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>`,
+  chevronRight: `<svg class="ui-icon ui-icon-sm card-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`,
+  snowflake: `<svg style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="m17 5-5 3-5-3"/><path d="m17 19-5-3-5 3"/><path d="M2 12h20"/><path d="m5 7 3 5-3 5"/><path d="m19 7-3 5 3 5"/></svg>`,
+  info: `<svg class="ui-icon ui-icon-sm" style="width:13px;height:13px;" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7.2h.01"/></svg>`,
+  sproutPlaceholder: `<svg class="thumb-placeholder-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-4.5 3.5-7.5 8-7.5 0 4.5-3 8-8 8"/><path d="M12 13c0-3.5-2.8-6-7-6 0 3.8 2.5 6.5 7 6.5"/></svg>`
+};
 
 function getVariants(item) {
   if (item.id === "2026-05-rerun-2") {
@@ -59,7 +69,7 @@ function getVariants(item) {
         label: `卡牌 ${rank}`,
         badge: rank
       })),
-      { key: "card_joker", label: "鬼牌", badge: "🃏" }
+      { key: "card_joker", label: "鬼牌", badge: "JKR" }
     ];
   }
   if (item.count === 14) {
@@ -95,12 +105,14 @@ function escapeHtml(str) {
 }
 
 function attachImageFallbacks(container) {
-  container.querySelectorAll("img[data-fallback-emoji]").forEach(img => {
+  container.querySelectorAll("img[data-fallback-sprout]").forEach(img => {
     img.addEventListener("error", () => {
-      const span = document.createElement("span");
-      if (img.dataset.fallbackStyle) span.setAttribute("style", img.dataset.fallbackStyle);
-      span.textContent = img.dataset.fallbackEmoji || "";
-      img.replaceWith(span);
+      const wrap = document.createElement("span");
+      wrap.style.display = "inline-flex";
+      wrap.style.alignItems = "center";
+      wrap.style.justifyContent = "center";
+      wrap.innerHTML = ICONS.sproutPlaceholder;
+      img.replaceWith(wrap);
     }, { once: true });
   });
 }
@@ -172,55 +184,68 @@ function renderCards() {
     const count = checkedList.length;
     const done = count >= item.count;
 
-    const card = document.createElement("div");
+    const card = document.createElement("article");
+    card.setAttribute("role", "button");
+    card.setAttribute("tabindex", "0");
     card.onclick = () => openDetailModal(item);
-    card.className = `card-pop cursor-pointer rounded-2xl p-4 border-2 shadow-sm flex flex-col justify-between ${
-      done
-        ? "bg-emerald-50/70 border-emerald-400"
-        : "bg-white border-slate-200/80 hover:border-emerald-300"
-    }`;
+    card.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openDetailModal(item);
+      }
+    };
+    card.className = `decor-card${done ? " is-done" : ""}`;
 
-    const dotsHtml = variants.slice(0, 8).map(v => {
+    const stampsHtml = variants.slice(0, 8).map(v => {
       const isOn = checkedList.includes(v.key);
       if (v.icon) {
-        return `<img src="${v.icon}" alt="${v.label}" title="${v.label}" class="w-5 h-5 object-contain inline-block transition-all ${isOn ? "opacity-100 scale-110 drop-shadow-sm" : "opacity-25 grayscale"}" />`;
+        return `<img src="${v.icon}" alt="${escapeHtml(v.label)}" title="${escapeHtml(v.label)}" class="pik-stamp-img ${isOn ? "is-on" : "is-off"}" />`;
       }
-      return `<span title="${v.label}" class="min-w-[20px] h-5 px-1 rounded border text-[10px] font-black inline-flex items-center justify-center transition-all ${isOn ? "bg-emerald-500 text-white border-emerald-600 scale-105" : "bg-slate-100 text-slate-400 border-slate-200"}">${v.badge}</span>`;
+      return `<span title="${escapeHtml(v.label)}" class="card-rank-stamp ${isOn ? "is-on" : ""}">${escapeHtml(v.badge)}</span>`;
     }).join("");
 
     const extraBadge = item.count === 14
-      ? `<span class="text-[10px] font-bold text-slate-500 ml-1">+6</span>`
+      ? `<span class="card-extra-count">+6</span>`
       : "";
+
+    const monthText = item.month === "anniv" ? "週年特別" : `${item.month} 月`;
+    const typeHtml = item.type === "new"
+      ? `<span class="card-type-new"><span class="card-type-dot"></span>全新</span>`
+      : `<span class="card-type-rerun">復刻</span>`;
+    const iceHtml = item.has_ice
+      ? `<span class="card-ice-mark" title="含冰凍皮克敏">${ICONS.snowflake}</span>`
+      : "";
+    const progressPillHtml = done
+      ? `<span class="card-progress-pill is-done">${ICONS.checkXs}<span>已畢業</span></span>`
+      : `<span class="card-progress-pill">${count} / ${item.count}</span>`;
 
     card.innerHTML = `
       <div>
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-2xl shrink-0 overflow-hidden">
-              ${renderSeriesThumb(item, { tryFolderFallback: true, imgClass: "w-full h-full object-contain" })}
-            </div>
-            <div>
-              <div class="flex flex-wrap items-center gap-1 mb-1">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-white">${item.month === "anniv" ? "🎉 週年活動" : `${item.month}月`}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.type === "new" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-800"}">
-                  ${item.type === "new" ? "✨ 全新" : "🔁 復刻"}
-                </span>
-                ${item.has_ice ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-cyan-100 text-cyan-800">🧊</span>` : ""}
-              </div>
-              <h3 class="font-bold text-sm text-slate-800 leading-snug">${escapeHtml(item.name_zh)}</h3>
-              <p class="text-[11px] text-slate-400 leading-tight mt-0.5">${escapeHtml(item.name_en)}</p>
-              ${item.note ? `<p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200/80 rounded-lg px-2 py-1 mt-1.5 leading-snug">📌 ${escapeHtml(item.note)}</p>` : ""}
-            </div>
+        <div class="card-meta-row">
+          <div class="card-meta-left">
+            <span class="card-month-label">${monthText}</span>
+            <span class="card-meta-sep">·</span>
+            ${typeHtml}
+            ${iceHtml}
           </div>
-          <span class="text-xs font-black px-2 py-1 rounded-xl shrink-0 ${done ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-600"}">
-            ${count}/${item.count}
-          </span>
+          ${progressPillHtml}
         </div>
+
+        <div class="card-body-row" style="margin-top: 12px;">
+          <div class="card-thumb">
+            ${renderSeriesThumb(item, { tryFolderFallback: true })}
+          </div>
+          <div class="card-title-group">
+            <h3 class="card-title-zh">${escapeHtml(item.name_zh)}</h3>
+            <p class="card-title-en">${escapeHtml(item.name_en)}</p>
+          </div>
+        </div>
+        ${item.note ? `<p class="card-note">${ICONS.info}<span>${escapeHtml(item.note)}</span></p>` : ""}
       </div>
 
-      <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-        <div class="flex items-center gap-1 flex-wrap">${dotsHtml}${extraBadge}</div>
-        <span class="text-[11px] font-bold ${done ? "text-emerald-600" : "text-slate-400"}">${done ? "已畢業 ✓" : "點擊✔ ›"}</span>
+      <div class="card-stamps-row">
+        <div class="card-stamps-list">${stampsHtml}${extraBadge}</div>
+        ${ICONS.chevronRight}
       </div>
     `;
     grid.appendChild(card);
@@ -237,23 +262,26 @@ function trackEvent(eventName, params = {}) {
 function openDetailModal(item) {
   trackEvent("open_series_modal", { series_id: item.id, year: 2026 });
   activeModalItem = item;
-  document.getElementById("modalMonthBadge").textContent = item.month === "anniv" ? "🎉 週年活動" : `${item.month}月`;
+  document.getElementById("modalMonthBadge").textContent = item.month === "anniv" ? "週年特別活動" : `${item.month} 月`;
   const typeBadge = document.getElementById("modalTypeBadge");
-  typeBadge.textContent = item.type === "new" ? "✨ 全新" : "🔁 復刻";
-  typeBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded-full ${item.type === "new" ? "bg-amber-100 text-amber-800" : "bg-indigo-100 text-indigo-800"}`;
+  if (item.type === "new") {
+    typeBadge.innerHTML = `<span class="card-type-new"><span class="card-type-dot"></span>全新</span>`;
+  } else {
+    typeBadge.innerHTML = `<span class="card-type-rerun">復刻</span>`;
+  }
   document.getElementById("modalIceBadge").classList.toggle("hidden", !item.has_ice);
   document.getElementById("modalTitleZh").textContent = item.name_zh;
   document.getElementById("modalTitleEn").textContent = item.name_en;
   const modalNote = document.getElementById("modalNote");
   if (item.note) {
-    modalNote.textContent = `📌 ${item.note}`;
+    modalNote.textContent = item.note;
     modalNote.classList.remove("hidden");
   } else {
     modalNote.textContent = "";
     modalNote.classList.add("hidden");
   }
   const modalThumb = document.getElementById("modalThumb");
-  modalThumb.innerHTML = renderSeriesThumb(item, { tryFolderFallback: true, imgClass: "w-full h-full object-contain" });
+  modalThumb.innerHTML = renderSeriesThumb(item, { tryFolderFallback: true });
   attachImageFallbacks(modalThumb);
 
   const uploadBtn = document.getElementById("uploadScreenshotBtn");
@@ -263,7 +291,6 @@ function openDetailModal(item) {
   renderModalColors();
   const modal = document.getElementById("detailModal");
   modal.classList.remove("hidden");
-  modal.classList.add("flex");
 }
 
 let uploadedScreenshotImg = null;
@@ -400,13 +427,13 @@ function analyzeScreenshot() {
 
     ctx.save();
     ctx.lineWidth = isCollected ? 3 : 1.5;
-    ctx.strokeStyle = isCollected ? "#16a34a" : "#94a3b8";
+    ctx.strokeStyle = isCollected ? "#669a3b" : "#9c8f7f";
     if (!isCollected) ctx.setLineDash([4, 3]);
     ctx.strokeRect(cx + 2, cy + 2, cellW - 4, cellH - 4);
     if (isCollected) {
-      ctx.fillStyle = "#16a34a";
+      ctx.fillStyle = "#669a3b";
       ctx.fillRect(cx + cellW - 20, cy + 2, 18, 16);
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#fffdf8";
       ctx.font = "bold 11px sans-serif";
       ctx.fillText("✓", cx + cellW - 15, cy + 14);
     }
@@ -425,21 +452,18 @@ function renderModalColors() {
   variants.forEach(v => {
     const isChecked = checkedList.includes(v.key);
     const btn = document.createElement("button");
+    btn.type = "button";
     btn.onclick = () => toggleColor(activeModalItem.id, v.key);
-    btn.className = `color-chip flex items-center justify-between px-3 py-2.5 rounded-2xl border-2 font-bold text-sm ${
-      isChecked
-        ? "bg-emerald-50 border-emerald-400 text-emerald-900 shadow-sm"
-        : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"
-    }`;
+    btn.className = `color-chip${isChecked ? " is-checked" : ""}`;
     const iconHtml = v.icon
-      ? `<img src="${v.icon}" alt="${v.label}" class="w-6 h-6 object-contain shrink-0 transition-all ${isChecked ? "opacity-100 scale-110" : "opacity-60"}" />`
-      : `<span class="w-6 h-6 rounded-lg border text-xs font-black flex items-center justify-center shrink-0 transition-all ${isChecked ? "bg-emerald-600 text-white border-emerald-600" : "bg-white text-slate-600 border-slate-300"}">${v.badge}</span>`;
+      ? `<img src="${v.icon}" alt="${escapeHtml(v.label)}" class="color-chip-icon" />`
+      : `<span class="color-chip-badge">${escapeHtml(v.badge)}</span>`;
     btn.innerHTML = `
-      <span class="flex items-center gap-2.5">
+      <span class="color-chip-left">
         ${iconHtml}
-        <span>${v.label}</span>
+        <span>${escapeHtml(v.label)}</span>
       </span>
-      <span class="text-base">${isChecked ? "✅" : "⬜"}</span>
+      <span class="chip-check-ring">${ICONS.checkXs}</span>
     `;
     grid.appendChild(btn);
   });
@@ -474,20 +498,15 @@ function closeDetailModal() {
   resetScreenshotScan();
   const modal = document.getElementById("detailModal");
   modal.classList.add("hidden");
-  modal.classList.remove("flex");
   activeModalItem = null;
 }
 
 function openResetModal() {
-  const modal = document.getElementById("resetModal");
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
+  document.getElementById("resetModal").classList.remove("hidden");
 }
 
 function closeResetModal() {
-  const modal = document.getElementById("resetModal");
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
+  document.getElementById("resetModal").classList.add("hidden");
 }
 
 function confirmReset() {
@@ -495,14 +514,16 @@ function confirmReset() {
   saveProgress();
   renderCards();
   closeResetModal();
-  showToast("已重置所有收集進度 🍃");
+  showToast("已清空所有收集進度");
 }
 
+let toastTimer = null;
 function showToast(msg) {
   const toast = document.getElementById("toast");
   toast.textContent = msg;
-  toast.classList.remove("opacity-0");
-  setTimeout(() => toast.classList.add("opacity-0"), 2200);
+  toast.classList.add("is-visible");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
 }
 
 function copySummary() {
@@ -514,15 +535,15 @@ function copySummary() {
     totalCollected += Math.min(c, item.count);
     if (c >= item.count) completedSeries++;
   });
-  const text = `🌱 我的 2026活動皮克敏圖鑑\n🏆 畢業系列：${completedSeries} / ${DECOR_DATA.length} (${Math.round(completedSeries / DECOR_DATA.length * 100)}%)\n✨ 總收集隻數：${totalCollected} / ${totalPikminTarget} (${Math.round(totalCollected / totalPikminTarget * 100)}%)`;
-  navigator.clipboard.writeText(text).then(() => showToast("已複製進度摘要！"));
+  const text = `2026 活動皮克敏圖鑑\n畢業系列：${completedSeries} / ${DECOR_DATA.length} (${Math.round(completedSeries / DECOR_DATA.length * 100)}%)\n總收集隻數：${totalCollected} / ${totalPikminTarget} (${Math.round(totalCollected / totalPikminTarget * 100)}%)`;
+  navigator.clipboard.writeText(text).then(() => showToast("已複製進度摘要"));
 }
 
 function getPikIcon(filename) {
   return (window.PIK_ICON_DATA && window.PIK_ICON_DATA[filename]) || `pik.icon/${filename}`;
 }
 
-function renderSeriesThumb(item, { tryFolderFallback = false, imgClass = "", imgStyle = "", emojiStyle = "" } = {}) {
+function renderSeriesThumb(item, { tryFolderFallback = false, imgClass = "", imgStyle = "" } = {}) {
   const dataUrl = window.PIK_ICON_DATA && window.PIK_ICON_DATA[item.image];
   const classAttr = imgClass ? ` class="${imgClass}"` : "";
   const styleAttr = imgStyle ? ` style="${imgStyle}"` : "";
@@ -530,10 +551,9 @@ function renderSeriesThumb(item, { tryFolderFallback = false, imgClass = "", img
     return `<img src="${dataUrl}" alt="${escapeHtml(item.name_zh)}"${classAttr}${styleAttr} />`;
   }
   if (tryFolderFallback) {
-    return `<img src="pik.icon/${escapeHtml(item.image)}" alt="${escapeHtml(item.name_zh)}" data-fallback-emoji="${escapeHtml(item.emoji)}"${classAttr}${styleAttr} />`;
+    return `<img src="pik.icon/${escapeHtml(item.image)}" alt="${escapeHtml(item.name_zh)}" data-fallback-sprout="1"${classAttr}${styleAttr} />`;
   }
-  const spanStyleAttr = emojiStyle ? ` style="${emojiStyle}"` : "";
-  return `<span${spanStyleAttr}>${escapeHtml(item.emoji)}</span>`;
+  return `<span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#efe8d7;color:#736658;font-size:11px;font-weight:800;">✦</span>`;
 }
 
 function waitForImages(container) {
@@ -588,27 +608,26 @@ function exportShareCard() {
     const stickerPos = STICKER_STYLES[m];
     const stickerItem = items[0];
     const stickerHtml = stickerPos && stickerItem
-      ? `<div style="position: absolute; ${stickerPos} z-index: 10; line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));">
+      ? `<div style="position: absolute; ${stickerPos} z-index: 10; line-height: 1; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(63,53,44,0.18));">
            ${renderSeriesThumb(stickerItem, {
-             imgStyle: "width: 24px; height: 24px; object-fit: contain; display: block;",
-             emojiStyle: "font-size: 22px; line-height: 1; display: block;"
+             imgStyle: "width: 24px; height: 24px; object-fit: contain; display: block;"
            })}
          </div>`
       : "";
 
     const cardStyle = isDone
-      ? "background: linear-gradient(135deg, #16a34a 0%, #059669 100%); border: 2px solid #047857; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.28);"
-      : "background: #ffffff; border: 2px solid #e2e8f0;";
-    const monthColor = isDone ? "#dcfce7" : "#475569";
-    const seriesColor = isDone ? "#ffffff" : "#334155";
-    const countColor = isDone ? "#fde047" : (collected === total ? "#0284c7" : "#94a3b8");
+      ? "background: linear-gradient(135deg, #74c72a 0%, #55a118 100%); border: 1.5px solid #448411; box-shadow: 0 4px 10px rgba(85, 161, 24, 0.28);"
+      : "background: #fffef9; border: 1.5px solid #cde5a8;";
+    const monthColor = isDone ? "#e6f7cb" : "#516640";
+    const seriesColor = isDone ? "#fffef9" : "#27381b";
+    const countColor = isDone ? "#fff0a6" : (collected === total ? "#55a118" : "#7a9068");
 
     monthsGrid.innerHTML += `
-      <div class="rounded-xl flex flex-col items-center justify-center" style="position: relative; padding: 4px 6px 10px 6px; gap: 4px; ${cardStyle}">
+      <div style="position: relative; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 6px 10px 6px; gap: 4px; ${cardStyle}">
         ${stickerHtml}
-        <div class="text-xs font-bold leading-none" style="color: ${monthColor};">${m}月${isDone ? " 🏆" : ""}</div>
-        <div class="text-sm font-black leading-none" style="color: ${seriesColor};">${done}/${items.length} 系列</div>
-        <div class="text-[11px] font-bold leading-none" style="color: ${countColor};">${collected}/${total} 隻</div>
+        <div style="font-size: 11.5px; font-weight: 700; line-height: 1; color: ${monthColor};">${m}月${isDone ? " ★" : ""}</div>
+        <div style="font-size: 13.5px; font-weight: 900; line-height: 1; color: ${seriesColor};">${done}/${items.length} 系列</div>
+        <div style="font-size: 11px; font-weight: 700; line-height: 1; color: ${countColor};">${collected}/${total} 隻</div>
       </div>
     `;
   }
@@ -619,17 +638,17 @@ function exportShareCard() {
   const annivTotal = annivItems.reduce((sum, i) => sum + i.count, 0);
   const annivIsDone = annivDone === annivItems.length;
   const annivCardStyle = annivIsDone
-    ? "background: linear-gradient(135deg, #16a34a 0%, #059669 100%); border: 2px solid #047857; box-shadow: 0 4px 10px rgba(5, 150, 105, 0.28);"
-    : "background: #ffffff; border: 2px solid #fde68a;";
+    ? "background: linear-gradient(135deg, #74c72a 0%, #55a118 100%); border: 1.5px solid #448411; box-shadow: 0 4px 10px rgba(85, 161, 24, 0.28);"
+    : "background: #fffef9; border: 1.5px solid #f0d486;";
   document.getElementById("shareAnnivCard").innerHTML = `
-    <div class="rounded-xl py-2.5 px-4 flex items-center justify-between" style="${annivCardStyle}">
-      <div class="flex items-center gap-2">
-        <span class="text-base leading-none">${annivIsDone ? "🏆" : "🎉"}</span>
-        <span class="text-xs font-bold leading-none" style="color: ${annivIsDone ? "#ffffff" : "#334155"};">週年特別活動：五週年紀念零食</span>
+    <div style="border-radius: 14px; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; ${annivCardStyle}">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: ${annivIsDone ? "#fff0a6" : "#e89f24"}; display: inline-block;"></span>
+        <span style="font-size: 12px; font-weight: 700; line-height: 1; color: ${annivIsDone ? "#fffef9" : "#27381b"};">週年特別活動：五週年紀念零食</span>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="text-sm font-black leading-none" style="color: ${annivIsDone ? "#ffffff" : "#334155"};">${annivDone}/${annivItems.length} 系列</span>
-        <span class="text-xs font-bold leading-none" style="color: ${annivIsDone ? "#fde047" : (annivCollected === annivTotal ? "#0284c7" : "#64748b")};">${annivCollected}/${annivTotal} 隻</span>
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 13px; font-weight: 900; line-height: 1; color: ${annivIsDone ? "#fffef9" : "#27381b"};">${annivDone}/${annivItems.length} 系列</span>
+        <span style="font-size: 12px; font-weight: 700; line-height: 1; color: ${annivIsDone ? "#fff0a6" : (annivCollected === annivTotal ? "#55a118" : "#516640")};">${annivCollected}/${annivTotal} 隻</span>
       </div>
     </div>
   `;
@@ -652,6 +671,10 @@ function exportShareCard() {
   document.getElementById("shareIconStrip").innerHTML = stripHtml;
 
   showToast("正在生成分享圖...");
+  if (typeof html2canvas !== "function") {
+    showToast("目前預覽環境未能載入匯出元件，請用一般瀏覽器開啟");
+    return;
+  }
   const shareCardEl = document.getElementById("shareCard");
   attachImageFallbacks(shareCardEl);
   Promise.all([
@@ -664,39 +687,24 @@ function exportShareCard() {
     link.download = "2026_pikmin_bloom_checklist.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
-    showToast("已匯出全年進度卡片 📸");
+    showToast("已匯出全年進度圖");
   }).catch(err => {
     console.error(err);
-    showToast("匯出失敗，請重試 ❌");
+    showToast("匯出失敗，請再試一次");
   });
 }
-
-const MONTH_TITLES = {
-  1: "1 月 — 新年活動",
-  2: "2 月 — 情人節巧克力",
-  3: "3 月 — 色彩節",
-  4: "4 月 — 鬱金香慶典",
-  5: "5 月 — 懷舊遊戲卡帶",
-  6: "6 月 — 仲夏花環祭典",
-  7: "7 月 — 古典樂活動",
-  8: "8 月 — 夏日假期",
-  9: "9 月 — 秋日慶典",
-  10: "10 月 — 萬聖節",
-  11: "11 月 — 五週年紀念",
-  12: "12 月 — 佳節活動"
-};
 
 function renderFullListSeriesRow(item) {
   const variants = getVariants(item);
   const checkedList = getCheckedList(item.id);
   const checkedCount = checkedList.length;
   const isDone = checkedCount >= item.count;
-  const badgeBg = isDone ? "#16a34a" : "#f1f5f9";
-  const badgeColor = isDone ? "#ffffff" : "#475569";
-  const monthLabel = item.month === "anniv" ? "週年活動" : `${item.month}月`;
-  const monthBg = item.month === "anniv" ? "#d97706" : "#1e293b";
+  const badgeBg = isDone ? "#66b922" : "#f2fae4";
+  const badgeColor = isDone ? "#fffef9" : "#516640";
+  const monthLabel = item.month === "anniv" ? "週年活動" : `${item.month} 月`;
+  const monthColor = item.month === "anniv" ? "#8c5509" : "#27381b";
   const noteHtml = item.note
-    ? `<div style="font-size: 10px; line-height: 1.3; color: #92400e; margin-top: 2px;">📌 ${escapeHtml(item.note)}</div>`
+    ? `<div style="font-size: 10px; line-height: 1.3; color: #8c5509; margin-top: 2px;">${escapeHtml(item.note)}</div>`
     : "";
 
   const iconsHtml = variants.map(v => {
@@ -704,28 +712,27 @@ function renderFullListSeriesRow(item) {
     const fileName = v.icon ? v.icon.replace("pik.icon/", "") : "";
     const iconSrc = fileName ? getPikIcon(fileName) : "";
     const boxStyle = isOn
-      ? "width: 23px; height: 23px; border-radius: 6px; background: #dcfce7; border: 1.5px solid #22c55e; display: inline-flex; align-items: center; justify-content: center;"
-      : "width: 23px; height: 23px; border-radius: 6px; background: #f1f5f9; border: 1px solid #cbd5e1; opacity: 0.22; display: inline-flex; align-items: center; justify-content: center;";
-    return `<span style="${boxStyle}"><img src="${iconSrc}" alt="${escapeHtml(v.label)}" style="width: 17px; height: 17px; object-fit: contain; display: block;" /></span>`;
+      ? "width: 24px; height: 24px; border-radius: 7px; background: #e6f7cb; border: 1.5px solid #78c62c; display: inline-flex; align-items: center; justify-content: center;"
+      : "width: 24px; height: 24px; border-radius: 7px; background: #f2fae4; border: 1px solid #cde5a8; opacity: 0.25; display: inline-flex; align-items: center; justify-content: center;";
+    return `<span style="${boxStyle}"><img src="${iconSrc}" alt="${escapeHtml(v.label)}" style="width: 18px; height: 18px; object-fit: contain; display: block;" /></span>`;
   }).join("");
 
   return `
-    <div style="display: flex; flex-direction: column; gap: 4px; padding: 7px 10px; border-radius: 14px; background: ${isDone ? "#f0fdf4" : "#ffffff"}; border: 2px solid ${isDone ? "#22c55e" : "#e2e8f0"}; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);">
+    <div style="display: flex; flex-direction: column; gap: 5px; padding: 8px 11px; border-radius: 15px; background: ${isDone ? "#eaf9d4" : "#fffef9"}; border: 1.5px solid ${isDone ? "#78c62c" : "#cde5a8"}; box-shadow: 0 2px 6px rgba(48, 92, 18, 0.06);">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px;">
-        <span style="display: inline-block; padding: 1px 8px 7px 8px; font-size: 10px; font-weight: 800; line-height: 1; border-radius: 9999px; background: ${monthBg}; color: #ffffff; white-space: nowrap; flex-shrink: 0;">${monthLabel}</span>
-        <span style="display: inline-block; padding: 1px 8px 7px 8px; font-size: 10px; font-weight: 800; line-height: 1; border-radius: 9999px; background: ${badgeBg}; color: ${badgeColor}; white-space: nowrap; flex-shrink: 0;">${checkedCount}/${item.count}${isDone ? " ✓" : ""}</span>
+        <span style="font-size: 10.5px; font-weight: 800; line-height: 1; color: ${monthColor}; white-space: nowrap;">${monthLabel}</span>
+        <span style="display: inline-block; padding: 2px 8px 6px 8px; font-size: 10px; font-weight: 800; line-height: 1; border-radius: 9999px; background: ${badgeBg}; color: ${badgeColor}; white-space: nowrap; flex-shrink: 0;">${checkedCount}/${item.count}${isDone ? " ✓" : ""}</span>
       </div>
       <div style="display: flex; align-items: center; gap: 8px;">
         ${renderSeriesThumb(item, {
-          imgStyle: "width: 22px; height: 22px; object-fit: contain; display: block; flex-shrink: 0;",
-          emojiStyle: "font-size: 18px; line-height: 1; padding-bottom: 3px; flex-shrink: 0;"
+          imgStyle: "width: 26px; height: 26px; object-fit: contain; display: block; flex-shrink: 0;"
         })}
         <div style="min-width: 0; flex: 1;">
-          <div style="font-size: 12px; font-weight: 800; color: #1e293b; line-height: 1.25;">${escapeHtml(item.name_zh)}</div>
-          <div style="font-size: 10px; color: #64748b; line-height: 1.2; margin-top: 1px;">${escapeHtml(item.name_en)}</div>
+          <div style="font-size: 12px; font-weight: 800; color: #27381b; line-height: 1.25;">${escapeHtml(item.name_zh)}</div>
+          <div style="font-size: 10px; color: #7a9068; line-height: 1.2; margin-top: 1px;">${escapeHtml(item.name_en)}</div>
         </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 3px;">
+      <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-top: 2px;">
         ${iconsHtml}
       </div>
       ${noteHtml}
@@ -740,7 +747,7 @@ function exportFullList() {
   const newCollected = newSeries.reduce((sum, i) => sum + Math.min(getCheckedList(i.id).length, i.count), 0);
   const newDoneCount = newSeries.filter(i => isSeriesComplete(i)).length;
   document.getElementById("fullListSubtitle").textContent =
-    `2026 全新系列收集進度：${newCollected} / ${newTotalPikmin} 隻 (${newDoneCount}/${newSeries.length} 系列畢業)`;
+    `2026 全新系列收集進度：${newCollected} / ${newTotalPikmin} 隻（${newDoneCount}/${newSeries.length} 系列畢業）`;
   document.getElementById("fullListArcherIcon").src = getPikIcon("Archer.pik.png");
 
   const grid = document.getElementById("fullListMonthsGrid");
@@ -768,6 +775,10 @@ function exportFullList() {
     .join("");
 
   showToast("正在生成全新系列清單圖...");
+  if (typeof html2canvas !== "function") {
+    showToast("目前預覽環境未能載入匯出元件，請用一般瀏覽器開啟");
+    return;
+  }
   const fullListEl = document.getElementById("fullListCard");
   Promise.all([
     document.fonts ? document.fonts.ready : Promise.resolve(),
@@ -779,10 +790,10 @@ function exportFullList() {
     link.download = "2026_pikmin_bloom_new_series_list.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
-    showToast("已匯出全新系列清單圖 📜");
+    showToast("已匯出全新系列清單圖");
   }).catch(err => {
     console.error(err);
-    showToast("匯出失敗，請重試 ❌");
+    showToast("匯出失敗，請再試一次");
   });
 }
 
@@ -791,22 +802,31 @@ document.getElementById("monthFilter").addEventListener("change", renderCards);
 document.getElementById("searchInput").addEventListener("input", renderCards);
 document.querySelectorAll(".type-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".type-btn").forEach(b => b.className = "type-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900");
-    btn.className = "type-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm";
+    document.querySelectorAll(".type-btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
     currentType = btn.dataset.type;
     renderCards();
   });
 });
 document.querySelectorAll(".status-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".status-btn").forEach(b => b.className = "status-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900");
-    btn.className = "status-btn px-3 py-1.5 rounded-lg bg-white text-emerald-700 shadow-sm";
+    document.querySelectorAll(".status-btn").forEach(b => b.classList.remove("is-active"));
+    btn.classList.add("is-active");
     currentStatus = btn.dataset.status;
     renderCards();
   });
 });
 document.getElementById("detailModal").addEventListener("click", (e) => {
   if (e.target.id === "detailModal") closeDetailModal();
+});
+document.getElementById("resetModal").addEventListener("click", (e) => {
+  if (e.target.id === "resetModal") closeResetModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (!document.getElementById("detailModal").classList.contains("hidden")) closeDetailModal();
+    if (!document.getElementById("resetModal").classList.contains("hidden")) closeResetModal();
+  }
 });
 document.getElementById("copySummaryBtn").addEventListener("click", copySummary);
 document.getElementById("exportShareCardBtn").addEventListener("click", exportShareCard);
@@ -852,29 +872,17 @@ document.getElementById("applyScreenshotScanBtn").addEventListener("click", () =
   renderModalColors();
   renderCards();
   resetScreenshotScan();
-  showToast(`已自動勾選 ${appliedCount} / ${activeModalItem.count} 隻 📷`);
+  showToast(`已自動勾選 ${appliedCount} / ${activeModalItem.count} 隻`);
 });
 
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 const backToTopBtn = document.getElementById("backToTopBtn");
-const footerEl = document.querySelector("footer");
-let isFooterVisible = false;
-
 function updateBackToTopVisibility() {
-  const shouldHide = window.scrollY <= 250 || isFooterVisible;
-  backToTopBtn.classList.toggle("hidden", shouldHide);
+  backToTopBtn.classList.toggle("hidden", window.scrollY <= 260);
 }
-
 backToTopBtn.addEventListener("click", scrollToTop);
-document.getElementById("backToTopFooterBtn").addEventListener("click", scrollToTop);
-if ("IntersectionObserver" in window && footerEl) {
-  new IntersectionObserver(entries => {
-    isFooterVisible = entries[0].isIntersecting;
-    updateBackToTopVisibility();
-  }, { threshold: 0.05 }).observe(footerEl);
-}
 window.addEventListener("scroll", updateBackToTopVisibility);
 
 // Init
@@ -888,5 +896,7 @@ const pageBgSrc = getPikIcon("BackgroundOnce8.png");
 document.querySelectorAll(".page-bg-tile").forEach(img => {
   img.src = pageBgSrc;
 });
+const brandIcon = document.getElementById("headerBrandIcon");
+if (brandIcon) brandIcon.src = getPikIcon("Archer.pik.png");
 updateStats();
 renderCards();

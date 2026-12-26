@@ -879,11 +879,19 @@ function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 const backToTopBtn = document.getElementById("backToTopBtn");
+const footerEl = document.querySelector("footer");
 function updateBackToTopVisibility() {
-  backToTopBtn.classList.toggle("hidden", window.scrollY <= 260);
+  const shouldHide = window.scrollY <= 260;
+  backToTopBtn.classList.toggle("hidden", shouldHide);
+  if (!shouldHide && footerEl) {
+    const footerRect = footerEl.getBoundingClientRect();
+    const visibleFooter = Math.max(0, window.innerHeight - footerRect.top);
+    backToTopBtn.style.bottom = `${18 + visibleFooter}px`;
+  }
 }
 backToTopBtn.addEventListener("click", scrollToTop);
-window.addEventListener("scroll", updateBackToTopVisibility);
+window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+window.addEventListener("resize", updateBackToTopVisibility, { passive: true });
 
 // Init
 document.querySelectorAll('a[href*="threads.com"]').forEach(link => {
